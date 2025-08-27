@@ -427,9 +427,15 @@ export default function TriviaDebateApp() {
                       <Tabs value={serieFilter} onValueChange={(v) => setSerieFilter(v as Serie | "Mixto")}>
                         <TabsList className="flex flex-wrap gap-2 w-full min-h-0 p-1">
                           <TabsTrigger value="Mixto" className="text-xs sm:text-sm px-3 py-2">Todas</TabsTrigger>
-                          <TabsTrigger value="The Bear" className="text-xs sm:text-sm px-3 py-2">The Bear</TabsTrigger>
-                          <TabsTrigger value="The Last of Us" className="text-xs sm:text-sm px-3 py-2">The Last of Us</TabsTrigger>
-                          <TabsTrigger value="House of the Dragon" className="text-xs sm:text-sm px-3 py-2">House of Dragon</TabsTrigger>
+                          {SERIES.map((serie) => (
+                            <TabsTrigger
+                              key={serie}
+                              value={serie}
+                              className="text-xs sm:text-sm px-3 py-2"
+                            >
+                              {serie}
+                            </TabsTrigger>
+                          ))}
                         </TabsList>
                       </Tabs>
                     </div>
